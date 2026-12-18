@@ -1,4 +1,4 @@
-       <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
@@ -46,7 +46,6 @@
       --shadow-md: 0 8px 28px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.04);
       --shadow-dock: 0 14px 40px rgba(15, 23, 42, 0.14), 0 2px 8px rgba(15, 23, 42, 0.06);
       --radius: 18px;
-      --radius-sm: 12px;
       --num-font: ui-rounded, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
     }
     [data-theme="dark"] {
@@ -76,7 +75,6 @@
       --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.35);
       --shadow-dock: 0 18px 44px rgba(0, 0, 0, 0.55);
     }
-
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { margin: 0; padding: 0; }
     body {
@@ -95,18 +93,13 @@
     .svg-ico { width: 18px; height: 18px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
     .svg-sm { width: 14px; height: 14px; }
 
-    /* Topbar */
     .topbar {
       position: sticky; top: 0; z-index: 30;
       backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      background: var(--glass);
-      border-bottom: 1px solid var(--border);
+      background: var(--glass); border-bottom: 1px solid var(--border);
       padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
     }
-    .topbar-inner {
-      max-width: 980px; margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    }
+    .topbar-inner { max-width: 980px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-logo {
       width: 34px; height: 34px; border-radius: 10px;
@@ -116,15 +109,11 @@
     }
     .brand-text h1 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
     .brand-sub { font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 5px; margin-top: 2px; }
-    .live-dot {
-      width: 7px; height: 7px; border-radius: 50%; background: var(--green);
-      box-shadow: 0 0 0 3px var(--green-soft); display: inline-block;
-    }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px var(--green-soft); display: inline-block; }
     .live-dot.warn { background: var(--amber); box-shadow: 0 0 0 3px var(--amber-soft); }
     .live-dot.err { background: var(--red); box-shadow: 0 0 0 3px var(--red-soft); }
     @keyframes pulseDot { 0%,100% { opacity: 1; } 50% { opacity: 0.45; } }
     .live-dot.pulse { animation: pulseDot 2.2s ease-in-out infinite; }
-
     .topbar-actions { display: flex; align-items: center; gap: 6px; }
     .icon-btn {
       width: 34px; height: 34px; border-radius: 10px;
@@ -137,60 +126,43 @@
     @keyframes spin360 { to { transform: rotate(360deg); } }
     .spinning svg { animation: spin360 0.7s linear infinite; }
 
-    /* Desktop inline nav inside topbar */
     .desk-tabs { display: none; align-items: center; gap: 4px; background: var(--surface-3); padding: 4px; border-radius: 12px; }
     .desk-tab {
       border: none; background: transparent; color: var(--muted);
       padding: 6px 14px; border-radius: 9px; font-size: 13px; font-weight: 600;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-      transition: all 0.2s ease;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s ease;
     }
     .desk-tab:hover { color: var(--text); }
     .desk-tab.active { background: var(--surface); color: var(--primary); box-shadow: var(--shadow-sm); }
 
-    /* Floating mobile bottom dock */
     .mobile-dock {
       position: fixed; z-index: 35;
       left: 14px; right: 14px; bottom: calc(12px + env(safe-area-inset-bottom));
       max-width: 440px; margin: 0 auto;
-      background: var(--glass);
-      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
-      border: 1px solid var(--glass-border);
-      border-radius: 24px; padding: 6px;
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
-      box-shadow: var(--shadow-dock);
+      background: var(--glass); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--glass-border); border-radius: 24px; padding: 6px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; box-shadow: var(--shadow-dock);
     }
     .dock-btn {
       border: none; background: transparent; color: var(--muted);
       border-radius: 18px; padding: 8px 4px 7px; font-size: 11px; font-weight: 600;
-      cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px;
-      transition: all 0.2s ease;
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; transition: all 0.2s ease;
     }
     .dock-btn.active { background: var(--primary-soft); color: var(--primary); }
     .dock-btn:active { transform: scale(0.94); }
+    @media (min-width: 760px) { body { padding-bottom: 40px; } .mobile-dock { display: none; } .desk-tabs { display: inline-flex; } }
 
-    @media (min-width: 760px) {
-      body { padding-bottom: 40px; }
-      .mobile-dock { display: none; }
-      .desk-tabs { display: inline-flex; }
-    }
-
-    /* Main Container */
     .container { max-width: 980px; margin: 0 auto; padding: 16px 14px; }
     @media (min-width: 760px) { .container { padding: 22px 20px; } }
     .tab-pane { animation: fadeUp 0.22s ease; }
     @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Hero KPI Bento */
-    .bento {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 18px;
-    }
+    .bento { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 18px; }
     @media (min-width: 760px) { .bento { grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 12px; } }
     .kpi {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 14px 15px;
-      box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between;
-      position: relative; overflow: hidden;
+      border-radius: var(--radius); padding: 14px 15px; box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden;
     }
     .kpi-hero {
       grid-column: span 2;
@@ -205,36 +177,27 @@
     .kpi-hero .kpi-sub { color: rgba(255,255,255,0.78); }
     .kpi-click { cursor: pointer; transition: transform 0.16s ease, box-shadow 0.16s ease; }
     .kpi-click:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
-    .quota-track {
-      height: 7px; border-radius: 99px; background: rgba(255,255,255,0.20);
-      overflow: hidden; margin-top: 10px;
-    }
+    .quota-track { height: 7px; border-radius: 99px; background: rgba(255,255,255,0.20); overflow: hidden; margin-top: 10px; }
     .quota-fill { height: 100%; border-radius: 99px; background: #34d399; transition: width 0.5s cubic-bezier(.2,.8,.2,1); }
     .quota-fill.warn { background: #fbbf24; }
     .quota-fill.danger { background: #fb7185; }
 
-    /* Section Header */
-    .sec-head {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      margin: 4px 0 12px;
-    }
+    .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 4px 0 12px; }
     .sec-head h2 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
     .sec-head .hint { margin-top: 2px; }
 
-    /* Buttons */
     .btn {
       border: none; border-radius: 11px; padding: 9px 14px; font-size: 13px; font-weight: 600;
       cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       transition: transform 0.14s ease, opacity 0.14s ease, background 0.15s ease;
     }
     .btn:active { transform: scale(0.95); }
-    .btn-primary {
-      background: linear-gradient(135deg, #4f46e5, #0ea5e9); color: #fff;
-      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.30);
-    }
+    .btn:disabled { opacity: 0.6; cursor: wait; }
+    .btn-primary { background: linear-gradient(135deg, #4f46e5, #0ea5e9); color: #fff; box-shadow: 0 4px 14px rgba(79, 70, 229, 0.30); }
     .btn-soft { background: var(--surface-3); color: var(--text-2); padding: 7px 11px; font-size: 12px; border-radius: 10px; }
     .btn-soft:hover { background: var(--border-strong); color: var(--text); }
-    .btn-danger-soft { background: var(--red-soft); color: var(--red); padding: 7px 11px; font-size: 12px; border-radius: 10px; }
+    .btn-accent-soft { background: var(--primary-soft); color: var(--primary); padding: 6px 10px; font-size: 12px; border-radius: 10px; font-weight: 700; }
+    .btn-accent-soft:hover { background: var(--primary); color: #fff; }
     .btn-icon-sm {
       width: 32px; height: 32px; padding: 0; border-radius: 10px;
       background: var(--surface-3); color: var(--text-2); border: none; cursor: pointer;
@@ -243,54 +206,50 @@
     .btn-icon-sm:hover { background: var(--border-strong); color: var(--text); }
     .btn-icon-sm.danger { background: var(--red-soft); color: var(--red); }
 
-    /* Cards & Grids */
     .grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
     @media (min-width: 760px) { .grid-2 { grid-template-columns: repeat(2, 1fr); gap: 14px; } }
     .card {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 15px 16px;
-      box-shadow: var(--shadow-sm);
+      border-radius: var(--radius); padding: 15px 16px; box-shadow: var(--shadow-sm);
       transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.2s ease;
       display: flex; flex-direction: column;
     }
-    @media (hover: hover) {
-      .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
-    }
+    @media (hover: hover) { .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); } }
     .card.inactive { opacity: 0.56; filter: grayscale(0.25); }
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .card-title { font-size: 14.5px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; }
     .meta { font-size: 12.5px; color: var(--muted); line-height: 1.5; margin-top: 4px; }
     .hint { font-size: 12px; color: var(--muted); line-height: 1.45; }
 
-    /* Boarding-Pass Route Strip */
     .route-box {
-      margin: 12px 0 10px; padding: 12px 14px;
-      border-radius: 14px; background: var(--surface-2);
-      border: 1px dashed var(--border-strong);
+      margin: 12px 0 10px; padding: 12px 14px; border-radius: 14px;
+      background: var(--surface-2); border: 1px dashed var(--border-strong);
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .route-box.explore-eu {
-      background: linear-gradient(135deg, rgba(79,70,229,0.10), rgba(14,165,233,0.12));
-      border: 1px solid rgba(79,70,229,0.20);
-    }
-    .route-box.explore-world {
-      background: linear-gradient(135deg, rgba(245,158,11,0.12), rgba(236,72,153,0.10));
-      border: 1px solid rgba(245,158,11,0.24);
-    }
+    .route-box.explore-eu { background: linear-gradient(135deg, rgba(79,70,229,0.10), rgba(14,165,233,0.12)); border: 1px solid rgba(79,70,229,0.20); }
+    .route-box.explore-world { background: linear-gradient(135deg, rgba(245,158,11,0.12), rgba(236,72,153,0.10)); border: 1px solid rgba(245,158,11,0.24); }
     .iata { font-size: 20px; font-weight: 800; letter-spacing: 0.02em; line-height: 1; }
     .iata-sub { font-size: 10.5px; color: var(--muted); margin-top: 3px; font-weight: 600; }
-    .route-line {
-      flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 60px;
-    }
-    .route-dash {
-      width: 100%; display: flex; align-items: center; gap: 4px; color: var(--primary);
-    }
-    .route-dash::before, .route-dash::after {
-      content: ""; flex: 1; height: 1px; border-top: 1.5px dashed var(--border-strong);
-    }
+    .route-line { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 60px; }
+    .route-dash { width: 100%; display: flex; align-items: center; gap: 4px; color: var(--primary); }
+    .route-dash::before, .route-dash::after { content: ""; flex: 1; height: 1px; border-top: 1.5px dashed var(--border-strong); }
     .route-stops { font-size: 10.5px; color: var(--muted); font-weight: 600; white-space: nowrap; }
 
-    /* Tags & Chips */
+    /* 商品实时最低价区块 */
+    .live-price-box {
+      margin-top: 12px; padding: 11px 12px; border-radius: 13px;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .live-price-box.deal { background: var(--green-soft); border-color: rgba(16, 185, 129, 0.25); }
+    .lp-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .lp-val { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); }
+    .live-price-box.deal .lp-val { color: var(--green); }
+    .lp-title { font-size: 12px; color: var(--text-2); margin-top: 4px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+    .offer-list { margin-top: 8px; padding-top: 7px; border-top: 1px dashed var(--border-strong); display: flex; flex-direction: column; gap: 5px; }
+    .offer-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; }
+    .offer-shop { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+    .offer-link { color: var(--primary); font-weight: 700; text-decoration: none; white-space: nowrap; }
+
     .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
     .tag {
       font-size: 11.5px; padding: 3px 9px; border-radius: 99px;
@@ -302,7 +261,6 @@
     .tag.amber { background: var(--amber-soft); color: var(--amber); }
     .tag.red { background: var(--red-soft); color: var(--red); }
 
-    /* Budget Match Bar */
     .budget-bar-wrap { margin-top: 10px; }
     .budget-bar-row { display: flex; justify-content: space-between; font-size: 11.5px; margin-bottom: 4px; }
     .mini-track { height: 5px; border-radius: 99px; background: var(--surface-3); overflow: hidden; }
@@ -311,226 +269,118 @@
     .mini-fill.near { background: var(--amber); }
 
     .card-foot {
-      margin-top: auto; padding-top: 12px;
-      border-top: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      margin-top: 12px;
+      margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px;
     }
     .price-big { font-size: 22px; font-weight: 800; letter-spacing: -0.03em; color: var(--primary); line-height: 1.05; }
     .price-big.deal { color: var(--green); }
-    .foot-actions { display: flex; align-items: center; gap: 6px; }
+    .foot-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
 
-    /* Switch */
     .switch { position: relative; display: inline-block; width: 42px; height: 24px; flex-shrink: 0; }
     .switch input { opacity: 0; width: 0; height: 0; }
-    .slider {
-      position: absolute; inset: 0; background: var(--surface-3); border: 1px solid var(--border-strong);
-      border-radius: 99px; transition: 0.22s ease; cursor: pointer;
-    }
+    .slider { position: absolute; inset: 0; background: var(--surface-3); border: 1px solid var(--border-strong); border-radius: 99px; transition: 0.22s ease; cursor: pointer; }
     .slider:before {
       content: ""; position: absolute; height: 18px; width: 18px; left: 2px; top: 2px;
-      background: #fff; border-radius: 50%; transition: 0.22s cubic-bezier(.3,1.3,.5,1);
-      box-shadow: 0 1px 4px rgba(0,0,0,0.22);
+      background: #fff; border-radius: 50%; transition: 0.22s cubic-bezier(.3,1.3,.5,1); box-shadow: 0 1px 4px rgba(0,0,0,0.22);
     }
     input:checked + .slider { background: var(--green); border-color: transparent; }
     input:checked + .slider:before { transform: translateX(18px); }
 
-    /* Deals Toolbar */
-    .toolbar {
-      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
-      margin-bottom: 12px;
-    }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
     .seg { display: inline-flex; background: var(--surface-3); padding: 4px; border-radius: 12px; gap: 3px; }
-    .seg-btn {
-      border: none; background: transparent; color: var(--muted);
-      padding: 6px 12px; border-radius: 9px; font-size: 12.5px; font-weight: 600;
-      cursor: pointer; transition: all 0.18s ease; white-space: nowrap;
-    }
+    .seg-btn { border: none; background: transparent; color: var(--muted); padding: 6px 12px; border-radius: 9px; font-size: 12.5px; font-weight: 600; cursor: pointer; transition: all 0.18s ease; white-space: nowrap; }
     .seg-btn.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm); }
     .search-row { display: flex; gap: 8px; flex: 1; min-width: 210px; justify-content: flex-end; }
     .search-wrap { position: relative; flex: 1; max-width: 260px; }
     .search-wrap svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
-    .search-input {
-      width: 100%; padding: 8px 12px 8px 33px; border-radius: 11px;
-      border: 1px solid var(--border); background: var(--surface);
-      color: var(--text); font-size: 13px; outline: none;
-    }
+    .search-input { width: 100%; padding: 8px 12px 8px 33px; border-radius: 11px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 13px; outline: none; }
     .search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
 
-    /* AI Score Ring */
     .score-ring {
       width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0;
       display: grid; place-items: center; position: relative;
       background: conic-gradient(var(--ring-c, var(--primary)) var(--deg, 0deg), var(--surface-3) 0deg);
     }
-    .score-ring::after {
-      content: ""; width: 38px; height: 38px; border-radius: 50%;
-      background: var(--surface); position: absolute;
-    }
+    .score-ring::after { content: ""; width: 38px; height: 38px; border-radius: 50%; background: var(--surface); position: absolute; }
     .score-ring span { position: relative; z-index: 1; font-size: 13px; font-weight: 800; color: var(--text); }
-    .ai-reason {
-      margin-top: 8px; padding: 10px 12px; border-radius: 11px;
-      background: var(--surface-2); border-left: 3px solid var(--primary);
-      font-size: 12.5px; color: var(--text-2); line-height: 1.5;
-    }
+    .ai-reason { margin-top: 8px; padding: 10px 12px; border-radius: 11px; background: var(--surface-2); border-left: 3px solid var(--primary); font-size: 12.5px; color: var(--text-2); line-height: 1.5; }
 
-    /* Timeline Runs */
     .stats-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
-    .run-row {
-      display: flex; gap: 12px; align-items: flex-start;
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 16px; padding: 13px 15px; box-shadow: var(--shadow-sm);
-    }
-    .run-ico {
-      width: 38px; height: 38px; border-radius: 12px; flex-shrink: 0;
-      display: grid; place-items: center;
-      background: var(--primary-soft); color: var(--primary);
-    }
+    .run-row { display: flex; gap: 12px; align-items: flex-start; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 13px 15px; box-shadow: var(--shadow-sm); }
+    .run-ico { width: 38px; height: 38px; border-radius: 12px; flex-shrink: 0; display: grid; place-items: center; background: var(--primary-soft); color: var(--primary); }
     .run-ico.prod { background: var(--amber-soft); color: var(--amber); }
     .run-body { flex: 1; min-width: 0; }
     .run-metrics { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; font-size: 12px; color: var(--muted); }
     .run-metrics b { color: var(--text); }
-    .run-note {
-      margin-top: 6px; font-size: 11.5px; color: var(--muted);
-      background: var(--surface-2); padding: 5px 8px; border-radius: 8px;
-      word-break: break-all; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
+    .run-note { margin-top: 6px; font-size: 11.5px; color: var(--muted); background: var(--surface-2); padding: 5px 8px; border-radius: 8px; word-break: break-all; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 
-    /* Product Icon Box */
     .prod-head { display: flex; gap: 11px; align-items: flex-start; flex: 1; min-width: 0; }
-    .prod-badge {
-      width: 38px; height: 38px; border-radius: 12px; flex-shrink: 0;
-      background: linear-gradient(135deg, rgba(245,158,11,0.16), rgba(249,115,22,0.14));
-      color: var(--amber); display: grid; place-items: center;
-    }
+    .prod-badge { width: 38px; height: 38px; border-radius: 12px; flex-shrink: 0; background: linear-gradient(135deg, rgba(245,158,11,0.16), rgba(249,115,22,0.14)); color: var(--amber); display: grid; place-items: center; }
 
-    /* Link CTA */
     a.link-pill {
       text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
-      background: var(--primary-soft); color: var(--primary);
-      padding: 6px 11px; border-radius: 10px; font-size: 12px; font-weight: 700;
-      transition: background 0.15s ease;
+      background: var(--primary-soft); color: var(--primary); padding: 5px 10px;
+      border-radius: 9px; font-size: 12px; font-weight: 700; transition: background 0.15s ease;
     }
     a.link-pill:hover { background: var(--primary); color: #fff; }
 
-    /* Login View */
     .login-wrap {
       min-height: 100vh; display: grid; place-items: center; padding: 20px;
-      background:
-        radial-gradient(600px 420px at 20% 20%, rgba(79,70,229,0.28), transparent 70%),
-        radial-gradient(520px 380px at 82% 80%, rgba(14,165,233,0.24), transparent 70%),
-        #070c19;
+      background: radial-gradient(600px 420px at 20% 20%, rgba(79,70,229,0.28), transparent 70%),
+        radial-gradient(520px 380px at 82% 80%, rgba(14,165,233,0.24), transparent 70%), #070c19;
     }
     .login-card {
-      width: 100%; max-width: 390px;
-      background: rgba(17, 25, 46, 0.82); backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 24px; padding: 30px 26px; color: #f1f5f9;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+      width: 100%; max-width: 390px; background: rgba(17, 25, 46, 0.82); backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 24px; padding: 30px 26px; color: #f1f5f9; box-shadow: 0 24px 60px rgba(0,0,0,0.45);
     }
-    .login-logo {
-      width: 52px; height: 52px; border-radius: 16px;
-      background: linear-gradient(135deg, #4f46e5, #0ea5e9);
-      display: grid; place-items: center; margin-bottom: 18px;
-      box-shadow: 0 10px 26px rgba(79,70,229,0.45);
-    }
+    .login-logo { width: 52px; height: 52px; border-radius: 16px; background: linear-gradient(135deg, #4f46e5, #0ea5e9); display: grid; place-items: center; margin-bottom: 18px; box-shadow: 0 10px 26px rgba(79,70,229,0.45); }
     .login-card h2 { margin: 0 0 6px; font-size: 22px; letter-spacing: -0.02em; }
     .login-card .hint { color: #94a3b8; margin: 0 0 22px; }
     .login-card label { color: #cbd5e1 !important; }
-    .login-card input {
-      background: rgba(255,255,255,0.06) !important;
-      border-color: rgba(255,255,255,0.14) !important;
-      color: #fff !important;
-    }
+    .login-card input { background: rgba(255,255,255,0.06) !important; border-color: rgba(255,255,255,0.14) !important; color: #fff !important; }
     .login-card input:focus { border-color: #38bdf8 !important; box-shadow: 0 0 0 3px rgba(56,189,248,0.22) !important; }
     .pass-wrap { position: relative; }
-    .pass-eye {
-      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
-      background: none; border: none; color: #94a3b8; cursor: pointer; padding: 4px; display: grid;
-    }
-    .err-box {
-      background: rgba(239,68,68,0.16); border: 1px solid rgba(239,68,68,0.35);
-      color: #fca5a5; padding: 10px 12px; border-radius: 11px;
-      font-size: 12.5px; margin-bottom: 14px; line-height: 1.5;
-    }
+    .pass-eye { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #94a3b8; cursor: pointer; padding: 4px; display: grid; }
+    .err-box { background: rgba(239,68,68,0.16); border: 1px solid rgba(239,68,68,0.35); color: #fca5a5; padding: 10px 12px; border-radius: 11px; font-size: 12.5px; margin-bottom: 14px; line-height: 1.5; }
 
-    /* Modals & Bottom Sheets */
-    .modal-bg {
-      position: fixed; inset: 0; z-index: 60;
-      background: rgba(8, 13, 26, 0.56); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
-      display: none; align-items: flex-end; justify-content: center;
-    }
+    .modal-bg { position: fixed; inset: 0; z-index: 60; background: rgba(8, 13, 26, 0.56); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); display: none; align-items: flex-end; justify-content: center; }
     .modal-bg.open { display: flex; animation: fadeInBg 0.18s ease; }
     @keyframes fadeInBg { from { opacity: 0; } to { opacity: 1; } }
-    .modal {
-      background: var(--surface); color: var(--text);
-      width: 100%; max-width: 520px; max-height: 92vh; overflow-y: auto;
-      border-radius: 24px 24px 0 0; padding: 10px 18px calc(24px + env(safe-area-inset-bottom));
-      box-shadow: 0 -10px 40px rgba(0,0,0,0.24);
-      animation: sheetUp 0.24s cubic-bezier(.2,.9,.3,1);
-    }
+    .modal { background: var(--surface); color: var(--text); width: 100%; max-width: 520px; max-height: 92vh; overflow-y: auto; border-radius: 24px 24px 0 0; padding: 10px 18px calc(24px + env(safe-area-inset-bottom)); box-shadow: 0 -10px 40px rgba(0,0,0,0.24); animation: sheetUp 0.24s cubic-bezier(.2,.9,.3,1); }
     @keyframes sheetUp { from { transform: translateY(36px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-    @media (min-width: 640px) {
-      .modal-bg { align-items: center; padding: 20px; }
-      .modal { border-radius: 22px; padding: 18px 22px 22px; box-shadow: 0 24px 60px rgba(0,0,0,0.35); }
-      .sheet-handle { display: none; }
-    }
+    @media (min-width: 640px) { .modal-bg { align-items: center; padding: 20px; } .modal { border-radius: 22px; padding: 18px 22px 22px; box-shadow: 0 24px 60px rgba(0,0,0,0.35); } .sheet-handle { display: none; } }
     .sheet-handle { width: 38px; height: 4px; border-radius: 99px; background: var(--border-strong); margin: 2px auto 12px; }
     .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .modal-head h3 { margin: 0; font-size: 17px; font-weight: 700; }
-    .form-group {
-      background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 14px; padding: 12px; margin-bottom: 12px;
-    }
+    .form-group { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 12px; }
     .field { margin-bottom: 10px; }
     .field:last-child { margin-bottom: 0; }
     .field label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 5px; color: var(--text-2); }
-    .field input, .field select {
-      width: 100%; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: 11px;
-      font-size: 14.5px; background: var(--surface); color: var(--text); outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
+    .field input, .field select { width: 100%; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: 11px; font-size: 14.5px; background: var(--surface); color: var(--text); outline: none; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
     .field input:focus, .field select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
     .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .check-row {
-      display: flex; align-items: center; gap: 10px; cursor: pointer;
-      font-size: 13px; color: var(--text-2); padding-top: 4px;
-    }
+    .check-row { display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 13px; color: var(--text-2); padding-top: 4px; }
     .check-row input { width: 17px; height: 17px; accent-color: var(--primary); }
 
-    /* Skeleton Loader */
-    .skel {
-      height: 112px; border-radius: var(--radius);
-      background: linear-gradient(90deg, var(--surface) 25%, var(--surface-3) 50%, var(--surface) 75%);
-      background-size: 200% 100%; animation: shimmer 1.2s infinite;
-      border: 1px solid var(--border);
-    }
+    .skel { height: 112px; border-radius: var(--radius); background: linear-gradient(90deg, var(--surface) 25%, var(--surface-3) 50%, var(--surface) 75%); background-size: 200% 100%; animation: shimmer 1.2s infinite; border: 1px solid var(--border); }
     @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
-
-    /* Toast */
     .toast {
       position: fixed; top: calc(64px + env(safe-area-inset-top)); left: 50%;
       transform: translateX(-50%) translateY(-10px); z-index: 80;
       background: #0f172a; color: #fff; padding: 9px 16px; border-radius: 99px;
       font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.28);
-      transition: all 0.22s ease; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.28); transition: all 0.22s ease;
+      max-width: 92vw; text-align: center;
     }
     [data-theme="dark"] .toast { background: #f1f5f9; color: #0f172a; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    .empty {
-      text-align: center; color: var(--muted); padding: 44px 20px;
-      background: var(--surface); border: 1px dashed var(--border-strong);
-      border-radius: var(--radius); font-size: 13.5px;
-    }
+    .empty { text-align: center; color: var(--muted); padding: 44px 20px; background: var(--surface); border: 1px dashed var(--border-strong); border-radius: var(--radius); font-size: 13.5px; }
   </style>
 </head>
 <body>
   <div id="toast" class="toast"></div>
 
-  <!-- 登录页 -->
   <div id="loginView" class="login-wrap" style="display:none;">
     <div class="login-card">
       <div class="login-logo">
@@ -554,14 +404,11 @@
             <button type="button" class="pass-eye" id="passEyeBtn" onclick="togglePassVis()" aria-label="显示密码"></button>
           </div>
         </div>
-        <button id="loginBtn" class="btn btn-primary" type="submit" style="width:100%;padding:12px;font-size:15px;border-radius:12px;">
-          进入监控台
-        </button>
+        <button id="loginBtn" class="btn btn-primary" type="submit" style="width:100%;padding:12px;font-size:15px;border-radius:12px;">进入监控台</button>
       </form>
     </div>
   </div>
 
-  <!-- 主应用 -->
   <div id="appView" style="display:none;">
     <header class="topbar">
       <div class="topbar-inner">
@@ -574,9 +421,7 @@
             <div class="brand-sub" id="topStatus"><span class="live-dot pulse"></span>连接中…</div>
           </div>
         </div>
-
         <nav class="desk-tabs" id="deskTabs"></nav>
-
         <div class="topbar-actions">
           <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="切换深浅色"></button>
           <button class="icon-btn" id="refreshBtn" onclick="refreshAll(true)" title="刷新数据"></button>
@@ -584,14 +429,12 @@
         </div>
       </div>
     </header>
-
     <main class="container">
       <section id="tab-flights" class="tab-pane"></section>
       <section id="tab-products" class="tab-pane" style="display:none;"></section>
       <section id="tab-deals" class="tab-pane" style="display:none;"></section>
       <section id="tab-runs" class="tab-pane" style="display:none;"></section>
     </main>
-
     <nav class="mobile-dock" id="mobileDock"></nav>
   </div>
 
@@ -615,7 +458,6 @@
             <span>仅早间 08:00 查一次（自动加 [早间] 标签，省一半额度）</span>
           </label>
         </div>
-
         <div class="form-group">
           <div class="row2">
             <div class="field">
@@ -638,17 +480,10 @@
             <div class="hint" id="f_dest_hint" style="margin-top:5px;">例：填 CAN,SZX 或 CAN,SZX,HKG 会合并为 1 次查询，最省 SerpApi 额度。</div>
           </div>
         </div>
-
         <div class="form-group">
           <div class="row2">
-            <div class="field">
-              <label>最早出发日</label>
-              <input id="f_start" type="date" required />
-            </div>
-            <div class="field">
-              <label>最晚返程日</label>
-              <input id="f_end" type="date" required />
-            </div>
+            <div class="field"><label>最早出发日</label><input id="f_start" type="date" required /></div>
+            <div class="field"><label>最晚返程日</label><input id="f_end" type="date" required /></div>
           </div>
           <div class="row2">
             <div class="field">
@@ -671,31 +506,17 @@
             </div>
           </div>
           <div class="row2">
-            <div class="field">
-              <label>最少停留晚数</label>
-              <input id="f_min_n" type="number" min="1" value="14" required />
-            </div>
-            <div class="field">
-              <label>最多停留晚数</label>
-              <input id="f_max_n" type="number" min="1" value="21" required />
-            </div>
+            <div class="field"><label>最少停留晚数</label><input id="f_min_n" type="number" min="1" value="14" required /></div>
+            <div class="field"><label>最多停留晚数</label><input id="f_max_n" type="number" min="1" value="21" required /></div>
           </div>
         </div>
-
         <div class="form-group">
           <div class="row2">
-            <div class="field">
-              <label>成人人数</label>
-              <input id="f_pax" type="number" min="1" max="9" value="1" required />
-            </div>
-            <div class="field">
-              <label>同行总预算 (€)</label>
-              <input id="f_budget" type="number" step="1" min="1" value="520" required />
-            </div>
+            <div class="field"><label>成人人数</label><input id="f_pax" type="number" min="1" max="9" value="1" required /></div>
+            <div class="field"><label>同行总预算 (€)</label><input id="f_budget" type="number" step="1" min="1" value="520" required /></div>
           </div>
           <div class="hint" style="margin-top:6px;">多人同行请填<b>总预算</b>（例如 2 人每人 €500 填 1000），低于预算 1.05 倍触发 AI 判定推送。</div>
         </div>
-
         <button class="btn btn-primary" type="submit" style="width:100%;padding:12px;font-size:15px;">保存机票任务</button>
       </form>
     </div>
@@ -713,13 +534,13 @@
         <input type="hidden" id="p_id" />
         <div class="form-group">
           <div class="field">
-            <label>商品名称</label>
-            <input id="p_name" required placeholder="例如：AirPods Pro 2" />
+            <label>商品名称（建议写品牌+完整型号，查全网最低价更准）</label>
+            <input id="p_name" required placeholder="例如：Apple AirPods Pro 2" />
           </div>
           <div class="field">
             <label>必须包含关键词（逗号分隔）</label>
             <input id="p_kw" required placeholder="例如：airpods, pro" />
-            <div class="hint" style="margin-top:4px;">自动转小写数组匹配 Chollometro 标题，无需手写花括号。</div>
+            <div class="hint" style="margin-top:4px;">用于过滤 Chollometro 社区标题和比价结果，自动转小写。</div>
           </div>
           <div class="field">
             <label>排除关键词（可选，逗号分隔）</label>
@@ -728,17 +549,15 @@
         </div>
         <div class="form-group">
           <div class="row2">
-            <div class="field">
-              <label>目标提醒价 (€)</label>
-              <input id="p_target" type="number" step="0.01" min="0" required placeholder="190" />
-            </div>
-            <div class="field">
-              <label>最高关注价 (€)</label>
-              <input id="p_max" type="number" step="0.01" min="0" placeholder="260" />
-            </div>
+            <div class="field"><label>目标提醒价 (€)</label><input id="p_target" type="number" step="0.01" min="0" required placeholder="190" /></div>
+            <div class="field"><label>最高关注价 (€)</label><input id="p_max" type="number" step="0.01" min="0" placeholder="260" /></div>
           </div>
+          <label class="check-row" style="margin-top:8px;">
+            <input type="checkbox" id="p_check_now" checked />
+            <span>保存后立刻查西班牙全网最低价（扣 1 次 SerpApi 额度）</span>
+          </label>
         </div>
-        <button class="btn btn-primary" type="submit" style="width:100%;padding:12px;font-size:15px;">保存商品任务</button>
+        <button id="p_submit_btn" class="btn btn-primary" type="submit" style="width:100%;padding:12px;font-size:15px;">保存商品任务</button>
       </form>
     </div>
   </div>
@@ -795,6 +614,7 @@
     const state = {
       tab: 'flights', dealSub: 'flights', dealQuery: '', dealSort: 'price',
       flights: [], products: [], flightPrices: [], productPrices: [], decisions: [], runs: [],
+      checkingIds: new Set(),
     };
     let pendingConfirm = null;
 
@@ -805,10 +625,10 @@
       const s = String(u || '').trim();
       return /^https?:\/\//i.test(s) ? s : '';
     }
-    function toast(msg) {
+    function toast(msg, ms = 2800) {
       const el = document.getElementById('toast');
       el.textContent = msg; el.classList.add('show');
-      clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove('show'), 2400);
+      clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove('show'), ms);
     }
     function fmtTime(iso) {
       if (!iso) return '未记录';
@@ -841,7 +661,6 @@
       inp.type = inp.type === 'password' ? 'text' : 'password';
       applyChromeIcons();
     }
-
     function renderNav() {
       document.getElementById('deskTabs').innerHTML = NAV_ITEMS.map(it =>
         `<button class="desk-tab ${state.tab === it.id ? 'active' : ''}" onclick="switchTab('${it.id}')">${ICONS[it.icon]}<span>${it.label}</span></button>`
@@ -865,7 +684,6 @@
     async function selectLatestSafe(table, limit, cols) {
       try { return await selectLatest(table, limit, cols); } catch (_) { return []; }
     }
-
     function renderSkeleton() {
       document.getElementById('tab-flights').innerHTML = `<div class="grid grid-2"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>`;
     }
@@ -880,12 +698,8 @@
       }
       const { data: { session } } = await sb.auth.getSession();
       showView(Boolean(session));
-      if (session) {
-        renderSkeleton();
-        await refreshAll(false);
-      }
+      if (session) { renderSkeleton(); await refreshAll(false); }
     }
-
     function showView(loggedIn) {
       document.getElementById('loginView').style.display = loggedIn ? 'none' : 'grid';
       document.getElementById('appView').style.display = loggedIn ? 'block' : 'none';
@@ -898,20 +712,15 @@
       errEl.style.display = 'none';
       if (!sb) { errEl.textContent = '请先配置 SUPABASE_URL 和 ANON KEY'; errEl.style.display = 'block'; return; }
       btn.disabled = true; btn.textContent = '登录中…';
-      const email = document.getElementById('loginEmail').value.trim();
-      const password = document.getElementById('loginPassword').value;
-      const { error } = await sb.auth.signInWithPassword({ email, password });
+      const { error } = await sb.auth.signInWithPassword({
+        email: document.getElementById('loginEmail').value.trim(),
+        password: document.getElementById('loginPassword').value,
+      });
       btn.disabled = false; btn.textContent = '进入监控台';
       if (error) { errEl.textContent = '登录失败：' + error.message; errEl.style.display = 'block'; return; }
-      showView(true);
-      renderSkeleton();
-      await refreshAll(false);
+      showView(true); renderSkeleton(); await refreshAll(false);
     });
-
-    async function logout() {
-      await sb.auth.signOut();
-      showView(false);
-    }
+    async function logout() { await sb.auth.signOut(); showView(false); }
 
     async function refreshAll(notify = true) {
       const rBtn = document.getElementById('refreshBtn');
@@ -933,11 +742,10 @@
         state.productPrices = ppData;
         state.decisions = aiData;
         state.runs = rData;
-        renderTopStatus();
-        renderAll();
+        renderTopStatus(); renderAll();
         if (notify) toast('已同步最新数据');
       } catch (err) {
-        toast('读取失败：' + (err.message || err));
+        toast('读取失败：' + (err.message || err), 3500);
       } finally {
         rBtn.classList.remove('spinning');
       }
@@ -949,49 +757,87 @@
       if (!latest) { el.innerHTML = `<span class="live-dot"></span>等待首次自动巡检`; return; }
       const st = String(latest.status || '').toLowerCase();
       const cls = st === 'ok' ? 'pulse' : st.includes('partial') ? 'warn' : 'err';
-      const label = st === 'ok' ? '巡检正常' : st;
-      el.innerHTML = `<span class="live-dot ${cls}"></span>${esc(label)} · ${fmtTime(latest.started_at || latest.created_at)}`;
+      el.innerHTML = `<span class="live-dot ${cls}"></span>${esc(st === 'ok' ? '巡检正常' : st)} · ${fmtTime(latest.started_at || latest.created_at)}`;
     }
-
     function switchTab(tab) {
-      state.tab = tab;
-      renderNav();
+      state.tab = tab; renderNav();
       ['flights', 'products', 'deals', 'runs'].forEach(id => {
         document.getElementById('tab-' + id).style.display = id === tab ? 'block' : 'none';
       });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+    function renderAll() { renderFlights(); renderProducts(); renderDealsShell(); renderRuns(); }
 
-    function renderAll() {
-      renderFlights();
+    // 实时调用后端接口查西班牙全网最低价
+    async function fetchLiveLowestPrice(product) {
+      const pid = String(product.id);
+      if (state.checkingIds.has(pid)) return;
+      state.checkingIds.add(pid);
       renderProducts();
-      renderDealsShell();
-      renderRuns();
+      try {
+        const { data: { session } } = await sb.auth.getSession();
+        if (!session) throw new Error('登录已失效，请重新登录');
+        const resp = await fetch('/api/product-price', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: 'Bearer ' + session.access_token,
+          },
+          body: JSON.stringify({
+            product_id: product.id,
+            name: product.name,
+            keywords: product.keywords,
+            exclude_keywords: product.exclude_keywords,
+            target_price: product.target_price,
+          }),
+        });
+        const rawText = await resp.text();
+        let data = {};
+        try { data = JSON.parse(rawText); } catch { throw new Error(`接口返回异常 (HTTP ${resp.status})`); }
+        if (!resp.ok || !data.ok) throw new Error(data.error || `HTTP ${resp.status}`);
+
+        const targetIdx = state.products.findIndex(x => String(x.id) === pid);
+        if (targetIdx >= 0) {
+          state.products[targetIdx] = {
+            ...state.products[targetIdx],
+            latest_price: data.lowest ? data.lowest.price : null,
+            latest_title: data.lowest ? data.lowest.title : null,
+            latest_merchant: data.lowest ? data.lowest.merchant : null,
+            latest_url: data.lowest ? data.lowest.url : null,
+            latest_offers: data.offers || [],
+            latest_checked_at: data.checked_at,
+          };
+        }
+        if (data.lowest) {
+          toast(`已找到最低价 €${fmtPrice(data.lowest.price)}（${data.lowest.merchant}）`, 3200);
+          if (data.save_error) toast(`已查到最低价，但写库提示：${data.save_error}`, 4200);
+        } else {
+          toast(data.message || '暂未找到匹配的全网报价', 3500);
+        }
+      } catch (err) {
+        toast(`查价失败：${err.message}`, 4200);
+      } finally {
+        state.checkingIds.delete(pid);
+        renderProducts();
+      }
+    }
+    function checkProductPrice(idx) {
+      const p = state.products[idx];
+      if (p) fetchLiveLowestPrice(p);
     }
 
     function destInfo(dests) {
-      if (!Array.isArray(dests) || dests.length === 0) {
-        return { kind: 'world', text: '全球低价探索', code: 'WORLD', sub: 'Explore 任意城市', cls: 'amber' };
-      }
-      if (dests.length === 1 && dests[0].toUpperCase() === 'AREA:/M/02J9Z') {
-        return { kind: 'europe', text: '全欧洲低价探索', code: 'EUROPE', sub: 'Explore 欧洲', cls: 'blue' };
-      }
-      if (dests.length === 1 && dests[0].toUpperCase().startsWith('AREA:')) {
-        return { kind: 'europe', text: '区域探索', code: dests[0].slice(5), sub: 'Explore 指定区', cls: 'blue' };
-      }
+      if (!Array.isArray(dests) || dests.length === 0) return { kind: 'world', text: '全球低价探索', code: 'WORLD', sub: 'Explore 任意城市', cls: 'amber' };
+      if (dests.length === 1 && dests[0].toUpperCase() === 'AREA:/M/02J9Z') return { kind: 'europe', text: '全欧洲低价探索', code: 'EUROPE', sub: 'Explore 欧洲', cls: 'blue' };
+      if (dests.length === 1 && dests[0].toUpperCase().startsWith('AREA:')) return { kind: 'europe', text: '区域探索', code: dests[0].slice(5), sub: 'Explore 指定区', cls: 'blue' };
       const joined = dests.join(' / ');
       return { kind: 'exact', text: joined, code: joined.replace(/,/g, ' · '), sub: '精确航线', cls: 'green' };
     }
-
     function matchFlightLowest(f) {
       const dests = Array.isArray(f.destinations) ? f.destinations : [];
-      if (!dests.length) return null;
-      if (dests.length === 1 && dests[0].toUpperCase().startsWith('AREA:')) return null;
+      if (!dests.length || (dests.length === 1 && dests[0].toUpperCase().startsWith('AREA:'))) return null;
       const codes = new Set();
-      dests.forEach(d => String(d).split(',').forEach(c => {
-        const clean = c.trim().toUpperCase();
-        if (clean) codes.add(clean);
-      }));
+      dests.forEach(d => String(d).split(',').forEach(c => { const clean = c.trim().toUpperCase(); if (clean) codes.add(clean); }));
       if (!codes.size) return null;
       const orig = String(f.origin || '').trim().toUpperCase();
       let best = null;
@@ -1000,8 +846,7 @@
         const fpDest = String(fp.destination || '').trim().toUpperCase();
         const price = Number(fp.price);
         if (!Number.isFinite(price) || price <= 0) return;
-        const matchDest = codes.has(fpDest) || [...codes].some(c => fpDest.includes(c));
-        if (fpOrig === orig && matchDest) {
+        if (fpOrig === orig && (codes.has(fpDest) || [...codes].some(c => fpDest.includes(c)))) {
           if (best === null || price < best) best = price;
         }
       });
@@ -1015,13 +860,11 @@
       const quotaPct = Math.min(100, Math.round(monthlyEst / 250 * 100));
       const qCls = quotaPct > 90 ? 'danger' : quotaPct > 75 ? 'warn' : '';
       const latestRun = state.runs[0];
-
       let bestFlight = null;
       state.flightPrices.forEach(fp => {
         const pr = Number(fp.price);
         if (Number.isFinite(pr) && pr > 0 && (!bestFlight || pr < Number(bestFlight.price))) bestFlight = fp;
       });
-
       const modeMap = { custom: '弹性往返', fixed: '固定日期', weekend: '周末游', extended_weekend: '长周末', one_way: '单程' };
 
       let html = `
@@ -1029,7 +872,7 @@
           <div class="kpi kpi-hero">
             <div class="kpi-label">${ICONS.activity} SerpApi 月度预估额度</div>
             <div class="kpi-val num">${monthlyEst} <span style="font-size:14px;font-weight:500;opacity:0.75">/ 250 次</span></div>
-            <div class="kpi-sub">约剩余 ${Math.max(0, 250 - monthlyEst)} 次 · ${quotaPct > 90 ? '接近上限' : '免费档内安全'}</div>
+            <div class="kpi-sub">机票常驻余约 ${Math.max(0, 250 - monthlyEst)} 次留给查商品价</div>
             <div class="quota-track"><div class="quota-fill ${qCls}" style="width:${quotaPct}%"></div></div>
           </div>
           <div class="kpi kpi-click" onclick="switchTab('products')">
@@ -1048,15 +891,10 @@
             <div class="kpi-sub">${latestRun ? fmtTime(latestRun.started_at || latestRun.created_at) : '待运行'}</div>
           </div>
         </div>
-
         <div class="sec-head">
-          <div>
-            <h2>机票监控清单</h2>
-            <div class="hint">修改后下一轮自动按新日期、人数与预算执行</div>
-          </div>
+          <div><h2>机票监控清单</h2><div class="hint">修改后下一轮自动按新日期、人数与预算执行</div></div>
           <button class="btn btn-primary" onclick="openFlightModal(-1)">${ICONS.plus}新增航线</button>
-        </div>
-      `;
+        </div>`;
 
       if (!state.flights.length) {
         html += `<div class="empty">还没有机票监控任务，点击右上角「新增航线」开始吧</div>`;
@@ -1070,81 +908,56 @@
           const isMorning = String(f.label || '').includes('[早间]');
           const cleanTitle = String(f.label || '').replace(/\[早间\]\s*/g, '').trim() || f.label;
           const lowest = matchFlightLowest(f);
-
           let routeHtml = '';
           if (di.kind === 'exact') {
-            routeHtml = `
-              <div class="route-box">
-                <div><div class="iata num">${esc(f.origin)}</div><div class="iata-sub">出发</div></div>
-                <div class="route-line">
-                  <div class="route-dash"><span style="transform:rotate(0deg);display:inline-flex">${ICONS.plane}</span></div>
-                  <div class="route-stops">${stopsTxt}</div>
-                </div>
-                <div style="text-align:right;"><div class="iata num" style="font-size:17px;">${esc(di.code)}</div><div class="iata-sub">目的地</div></div>
-              </div>`;
+            routeHtml = `<div class="route-box">
+              <div><div class="iata num">${esc(f.origin)}</div><div class="iata-sub">出发</div></div>
+              <div class="route-line"><div class="route-dash">${ICONS.plane}</div><div class="route-stops">${stopsTxt}</div></div>
+              <div style="text-align:right;"><div class="iata num" style="font-size:17px;">${esc(di.code)}</div><div class="iata-sub">目的地</div></div>
+            </div>`;
           } else {
             const boxCls = di.kind === 'world' ? 'explore-world' : 'explore-eu';
-            routeHtml = `
-              <div class="route-box ${boxCls}">
-                <div style="display:flex;align-items:center;gap:10px;">
-                  <div style="color:${di.kind === 'world' ? 'var(--amber)' : 'var(--primary)'}">${ICONS.globe}</div>
-                  <div>
-                    <div class="card-title" style="font-size:14px;">${esc(f.origin)} → ${esc(di.text)}</div>
-                    <div class="iata-sub">${esc(di.sub)} · ${stopsTxt}</div>
-                  </div>
-                </div>
-                <span class="tag ${di.cls}">${esc(di.code)}</span>
-              </div>`;
+            routeHtml = `<div class="route-box ${boxCls}">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div style="color:${di.kind === 'world' ? 'var(--amber)' : 'var(--primary)'}">${ICONS.globe}</div>
+                <div><div class="card-title" style="font-size:14px;">${esc(f.origin)} → ${esc(di.text)}</div><div class="iata-sub">${esc(di.sub)} · ${stopsTxt}</div></div>
+              </div><span class="tag ${di.cls}">${esc(di.code)}</span>
+            </div>`;
           }
-
           let matchHtml = '';
           if (lowest !== null && bud > 0) {
             const pct = Math.min(100, Math.round(bud / Math.max(lowest, 1) * 100));
             const diff = Math.round(lowest - bud);
             const cls = diff <= 0 ? 'ok' : lowest <= bud * 1.05 ? 'near' : '';
             const txt = diff <= 0 ? `已低于预算 €${Math.abs(diff)}` : `距预算差 €${diff}`;
-            matchHtml = `
-              <div class="budget-bar-wrap">
-                <div class="budget-bar-row">
-                  <span style="color:var(--muted)">已抓最低 <b class="num" style="color:var(--text)">€${fmtPrice(lowest)}</b></span>
-                  <span style="font-weight:700;color:${diff <= 0 ? 'var(--green)' : diff <= bud * 0.05 ? 'var(--amber)' : 'var(--muted)'}">${txt}</span>
-                </div>
-                <div class="mini-track"><div class="mini-fill ${cls}" style="width:${pct}%"></div></div>
-              </div>`;
-          }
-
-          html += `
-            <div class="card ${f.active ? '' : 'inactive'}">
-              <div class="card-top">
-                <div style="min-width:0;">
-                  <div class="card-title">${esc(cleanTitle)}</div>
-                  <div class="meta num">${esc(f.window_start)} → ${esc(f.window_end)}</div>
-                </div>
-                <label class="switch" title="${f.active ? '点击暂停' : '点击启用'}">
-                  <input type="checkbox" ${f.active ? 'checked' : ''} onchange="toggleFlight(${idx}, this.checked)" />
-                  <span class="slider"></span>
-                </label>
-              </div>
-              ${routeHtml}
-              <div class="tags">
-                <span class="tag ${di.cls}">${esc(modeMap[f.trip_mode] || f.trip_mode)}</span>
-                <span class="tag num">${f.min_nights}–${f.max_nights} 晚</span>
-                <span class="tag num">${pax} 人</span>
-                <span class="tag ${isMorning ? 'amber' : 'blue'}">${isMorning ? '仅早间 08:00' : '早晚 2 次'}</span>
-              </div>
-              ${matchHtml}
-              <div class="card-foot">
-                <div>
-                  <div class="price-big num">≤ €${fmtPrice(bud)}</div>
-                  <div class="hint">${pax > 1 ? `约 €${Math.round(bud / pax)}/人 · ` : ''}巡检：${fmtTime(f.last_checked_at)}</div>
-                </div>
-                <div class="foot-actions">
-                  <button class="btn-icon-sm" onclick="cloneFlight(${idx})" title="复制任务">${ICONS.copy}</button>
-                  <button class="btn-icon-sm" onclick="openFlightModal(${idx})" title="修改">${ICONS.edit}</button>
-                  <button class="btn-icon-sm danger" onclick="askDeleteFlight(${idx})" title="删除">${ICONS.trash}</button>
-                </div>
-              </div>
+            matchHtml = `<div class="budget-bar-wrap">
+              <div class="budget-bar-row"><span style="color:var(--muted)">已抓最低 <b class="num" style="color:var(--text)">€${fmtPrice(lowest)}</b></span>
+              <span style="font-weight:700;color:${diff <= 0 ? 'var(--green)' : diff <= bud * 0.05 ? 'var(--amber)' : 'var(--muted)'}">${txt}</span></div>
+              <div class="mini-track"><div class="mini-fill ${cls}" style="width:${pct}%"></div></div>
             </div>`;
+          }
+          html += `<div class="card ${f.active ? '' : 'inactive'}">
+            <div class="card-top">
+              <div style="min-width:0;"><div class="card-title">${esc(cleanTitle)}</div><div class="meta num">${esc(f.window_start)} → ${esc(f.window_end)}</div></div>
+              <label class="switch"><input type="checkbox" ${f.active ? 'checked' : ''} onchange="toggleFlight(${idx}, this.checked)" /><span class="slider"></span></label>
+            </div>
+            ${routeHtml}
+            <div class="tags">
+              <span class="tag ${di.cls}">${esc(modeMap[f.trip_mode] || f.trip_mode)}</span>
+              <span class="tag num">${f.min_nights}–${f.max_nights} 晚</span>
+              <span class="tag num">${pax} 人</span>
+              <span class="tag ${isMorning ? 'amber' : 'blue'}">${isMorning ? '仅早间 08:00' : '早晚 2 次'}</span>
+            </div>
+            ${matchHtml}
+            <div class="card-foot">
+              <div><div class="price-big num">≤ €${fmtPrice(bud)}</div><div class="hint">${pax > 1 ? `约 €${Math.round(bud / pax)}/人 · ` : ''}巡检：${fmtTime(f.last_checked_at)}</div></div>
+              <div class="foot-actions">
+                <button class="btn-icon-sm" onclick="cloneFlight(${idx})" title="复制任务">${ICONS.copy}</button>
+                <button class="btn-icon-sm" onclick="openFlightModal(${idx})" title="修改">${ICONS.edit}</button>
+                <button class="btn-icon-sm danger" onclick="askDeleteFlight(${idx})" title="删除">${ICONS.trash}</button>
+              </div>
+            </div>
+          </div>`;
         });
         html += `</div>`;
       }
@@ -1157,46 +970,94 @@
         <div class="sec-head">
           <div>
             <h2>商品监控清单</h2>
-            <div class="hint">已启用 <b>${activeCount}</b> / ${state.products.length} 项 · 默认每 30 分钟扫描 Chollometro</div>
+            <div class="hint">已启用 <b>${activeCount}</b> / ${state.products.length} 项 · 新增商品自动查西班牙全网最低价</div>
           </div>
           <button class="btn btn-primary" onclick="openProductModal(-1)">${ICONS.plus}新增商品</button>
         </div>`;
       if (!state.products.length) {
-        html += `<div class="empty">还没有商品监控任务，点击右上角「新增商品」添加想盯的型号</div>`;
+        html += `<div class="empty">还没有商品监控任务，点击右上角「新增商品」添加型号并自动获取当前最低价</div>`;
       } else {
         html += `<div class="grid grid-2">`;
         state.products.forEach((p, idx) => {
           const kws = Array.isArray(p.keywords) ? p.keywords : [];
           const exs = Array.isArray(p.exclude_keywords) ? p.exclude_keywords : [];
-          html += `
-            <div class="card ${p.active ? '' : 'inactive'}">
-              <div class="card-top">
-                <div class="prod-head">
-                  <div class="prod-badge">${ICONS.bag}</div>
-                  <div style="min-width:0;">
-                    <div class="card-title">${esc(p.name)}</div>
-                    <div class="tags" style="margin-top:6px;">
-                      ${kws.map(k => `<span class="tag blue">${esc(k)}</span>`).join('')}
-                      ${exs.map(k => `<span class="tag red">排除:${esc(k)}</span>`).join('')}
-                    </div>
-                  </div>
+          const checking = state.checkingIds.has(String(p.id));
+          const hasPrice = p.latest_price !== null && p.latest_price !== undefined && Number(p.latest_price) > 0;
+          const lp = hasPrice ? Number(p.latest_price) : 0;
+          const target = Number(p.target_price || 0);
+          const isDeal = hasPrice && target > 0 && lp <= target;
+          const offers = Array.isArray(p.latest_offers) ? p.latest_offers : [];
+          const mainHref = safeUrl(p.latest_url);
+
+          let liveBox = '';
+          if (checking) {
+            liveBox = `<div class="live-price-box">
+              <div class="hint" style="display:flex;align-items:center;gap:6px;">⏳ 正在查询西班牙全网最新最低价…</div>
+            </div>`;
+          } else if (hasPrice) {
+            const diff = Math.round((lp - target) * 100) / 100;
+            const badge = target > 0
+              ? (diff <= 0 ? `<span class="tag green">已低于目标 €${fmtPrice(Math.abs(diff))}</span>` : `<span class="tag amber">距目标差 €${fmtPrice(diff)}</span>`)
+              : '';
+            const extraOffers = offers.slice(1, 3);
+            liveBox = `<div class="live-price-box ${isDeal ? 'deal' : ''}">
+              <div class="lp-top">
+                <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+                  <span class="lp-val num">€${fmtPrice(lp)}</span>
+                  ${p.latest_merchant ? `<span class="tag blue">${esc(p.latest_merchant)}</span>` : ''}
+                  ${badge}
                 </div>
-                <label class="switch">
-                  <input type="checkbox" ${p.active ? 'checked' : ''} onchange="toggleProduct(${idx}, this.checked)" />
-                  <span class="slider"></span>
-                </label>
+                ${mainHref ? `<a class="link-pill" href="${esc(mainHref)}" target="_blank" rel="noopener">直达 ${ICONS.ext}</a>` : ''}
               </div>
-              <div class="card-foot">
-                <div>
-                  <div class="price-big num">€${fmtPrice(p.target_price)}</div>
-                  <div class="hint">目标提醒价${p.max_price ? ` · 上限 €${fmtPrice(p.max_price)}` : ''}</div>
-                </div>
-                <div class="foot-actions">
-                  <button class="btn-icon-sm" onclick="openProductModal(${idx})" title="修改">${ICONS.edit}</button>
-                  <button class="btn-icon-sm danger" onclick="askDeleteProduct(${idx})" title="删除">${ICONS.trash}</button>
-                </div>
+              ${p.latest_title ? `<div class="lp-title">${esc(p.latest_title)}</div>` : ''}
+              <div class="hint" style="margin-top:4px;">全网查于 ${fmtTime(p.latest_checked_at)}</div>
+              ${extraOffers.length ? `<div class="offer-list">
+                ${extraOffers.map(o => {
+                  const u = safeUrl(o.url);
+                  return `<div class="offer-row">
+                    <span class="offer-shop">${esc(o.merchant || '其他店铺')}</span>
+                    <b class="num">€${fmtPrice(o.price)}</b>
+                    ${u ? `<a class="offer-link" href="${esc(u)}" target="_blank" rel="noopener">查看 ↗</a>` : ''}
+                  </div>`;
+                }).join('')}
+              </div>` : ''}
+            </div>`;
+          } else {
+            liveBox = `<div class="live-price-box">
+              <div class="lp-top">
+                <span class="hint">${p.latest_checked_at ? '上次未查到匹配报价，可优化名称后重查' : '尚未查过西班牙全网最低价'}</span>
+                <button class="btn btn-accent-soft" onclick="checkProductPrice(${idx})">立刻查价</button>
               </div>
             </div>`;
+          }
+
+          html += `<div class="card ${p.active ? '' : 'inactive'}">
+            <div class="card-top">
+              <div class="prod-head">
+                <div class="prod-badge">${ICONS.bag}</div>
+                <div style="min-width:0;">
+                  <div class="card-title">${esc(p.name)}</div>
+                  <div class="tags" style="margin-top:6px;">
+                    ${kws.map(k => `<span class="tag blue">${esc(k)}</span>`).join('')}
+                    ${exs.map(k => `<span class="tag red">排除:${esc(k)}</span>`).join('')}
+                  </div>
+                </div>
+              </div>
+              <label class="switch"><input type="checkbox" ${p.active ? 'checked' : ''} onchange="toggleProduct(${idx}, this.checked)" /><span class="slider"></span></label>
+            </div>
+            ${liveBox}
+            <div class="card-foot">
+              <div>
+                <div class="hint">目标提醒价</div>
+                <div class="price-big num" style="font-size:18px;">€${fmtPrice(p.target_price)}</div>
+              </div>
+              <div class="foot-actions">
+                <button class="btn btn-soft" ${checking ? 'disabled' : ''} onclick="checkProductPrice(${idx})" title="重新查询全网最低价（1小时缓存内不扣额）">${checking ? '查询中…' : '查最低价'}</button>
+                <button class="btn-icon-sm" onclick="openProductModal(${idx})" title="修改">${ICONS.edit}</button>
+                <button class="btn-icon-sm danger" onclick="askDeleteProduct(${idx})" title="删除">${ICONS.trash}</button>
+              </div>
+            </div>
+          </div>`;
         });
         html += `</div>`;
       }
@@ -1206,25 +1067,17 @@
     function renderDealsShell() {
       const el = document.getElementById('tab-deals');
       const showSearch = state.dealSub !== 'ai';
-      el.innerHTML = `
-        <div class="toolbar">
-          <div class="seg">
-            <button class="seg-btn ${state.dealSub === 'flights' ? 'active' : ''}" onclick="setDealSub('flights')">机票 (${state.flightPrices.length})</button>
-            <button class="seg-btn ${state.dealSub === 'products' ? 'active' : ''}" onclick="setDealSub('products')">商品 (${state.productPrices.length})</button>
-            <button class="seg-btn ${state.dealSub === 'ai' ? 'active' : ''}" onclick="setDealSub('ai')">AI 判定 (${state.decisions.length})</button>
-          </div>
-          ${showSearch ? `
-          <div class="search-row">
-            <div class="search-wrap">
-              ${ICONS.search}
-              <input class="search-input" id="dealSearch" value="${esc(state.dealQuery)}" placeholder="搜索城市 / 航司 / 标题…" oninput="state.dealQuery=this.value;renderDealsList();" />
-            </div>
-            <button class="btn btn-soft" onclick="state.dealSort=state.dealSort==='price'?'latest':'price';renderDealsShell();">
-              ${state.dealSort === 'price' ? '↓ 最低价' : '↓ 最新'}
-            </button>
-          </div>` : ''}
+      el.innerHTML = `<div class="toolbar">
+        <div class="seg">
+          <button class="seg-btn ${state.dealSub === 'flights' ? 'active' : ''}" onclick="setDealSub('flights')">机票 (${state.flightPrices.length})</button>
+          <button class="seg-btn ${state.dealSub === 'products' ? 'active' : ''}" onclick="setDealSub('products')">商品 (${state.productPrices.length})</button>
+          <button class="seg-btn ${state.dealSub === 'ai' ? 'active' : ''}" onclick="setDealSub('ai')">AI 判定 (${state.decisions.length})</button>
         </div>
-        <div id="dealsList"></div>`;
+        ${showSearch ? `<div class="search-row">
+          <div class="search-wrap">${ICONS.search}<input class="search-input" id="dealSearch" value="${esc(state.dealQuery)}" placeholder="搜索城市 / 航司 / 标题…" oninput="state.dealQuery=this.value;renderDealsList();" /></div>
+          <button class="btn btn-soft" onclick="state.dealSort=state.dealSort==='price'?'latest':'price';renderDealsShell();">${state.dealSort === 'price' ? '↓ 最低价' : '↓ 最新'}</button>
+        </div>` : ''}
+      </div><div id="dealsList"></div>`;
       renderDealsList();
     }
     function setDealSub(sub) { state.dealSub = sub; state.dealQuery = ''; renderDealsShell(); }
@@ -1233,67 +1086,38 @@
       const box = document.getElementById('dealsList');
       if (!box) return;
       const q = state.dealQuery.trim().toLowerCase();
-
       if (state.dealSub === 'flights') {
-        let rows = state.flightPrices.filter(fp => {
-          if (!q) return true;
-          return `${fp.origin} ${fp.destination} ${fp.airline} ${fp.dep_date}`.toLowerCase().includes(q);
-        });
+        let rows = state.flightPrices.filter(fp => !q || `${fp.origin} ${fp.destination} ${fp.airline} ${fp.dep_date}`.toLowerCase().includes(q));
         if (state.dealSort === 'price') rows.sort((a, b) => Number(a.price || 999999) - Number(b.price || 999999));
         if (!rows.length) { box.innerHTML = `<div class="empty">没有匹配的机票行情记录</div>`; return; }
         const minPrice = Math.min(...rows.map(r => Number(r.price) || Infinity));
         box.innerHTML = `<div class="grid grid-2">${rows.map(fp => {
-          const p = Number(fp.price || 0);
-          const isLowest = p > 0 && p === minPrice;
+          const p = Number(fp.price || 0); const isLowest = p > 0 && p === minPrice;
           const stopTxt = Number(fp.stops) === 0 ? '直飞' : `${fp.stops}次中转`;
           const dateTxt = fp.ret_date ? `${fp.dep_date} → ${fp.ret_date}` : `${fp.dep_date} · 单程`;
           const href = safeUrl(fp.booking_url);
-          return `
-            <div class="card">
-              <div class="card-top">
-                <div style="min-width:0;">
-                  <div class="card-title num">${esc(fp.origin)} → ${esc(fp.destination)}</div>
-                  <div class="meta num">${esc(dateTxt)}</div>
-                </div>
-                <div style="text-align:right;">
-                  <div class="price-big num ${isLowest ? 'deal' : ''}">€${fmtPrice(p)}</div>
-                  ${isLowest ? `<span class="tag green" style="margin-top:3px;">当前最低</span>` : ''}
-                </div>
-              </div>
-              <div class="tags" style="margin-top:10px;">
-                <span class="tag ${Number(fp.stops) === 0 ? 'green' : ''}">${stopTxt}</span>
-                ${fp.airline ? `<span class="tag blue">${esc(fp.airline)}</span>` : ''}
-                ${fp.duration_text ? `<span class="tag num">${esc(fp.duration_text)}</span>` : ''}
-              </div>
-              <div class="card-foot">
-                <div class="hint">${fmtTime(fp.created_at || fp.checked_at || fp.captured_at)}</div>
-                ${href ? `<a class="link-pill" href="${esc(href)}" target="_blank" rel="noopener">查票 ${ICONS.ext}</a>` : ''}
-              </div>
-            </div>`;
+          return `<div class="card">
+            <div class="card-top">
+              <div style="min-width:0;"><div class="card-title num">${esc(fp.origin)} → ${esc(fp.destination)}</div><div class="meta num">${esc(dateTxt)}</div></div>
+              <div style="text-align:right;"><div class="price-big num ${isLowest ? 'deal' : ''}">€${fmtPrice(p)}</div>${isLowest ? `<span class="tag green" style="margin-top:3px;">当前最低</span>` : ''}</div>
+            </div>
+            <div class="tags" style="margin-top:10px;"><span class="tag ${Number(fp.stops) === 0 ? 'green' : ''}">${stopTxt}</span>${fp.airline ? `<span class="tag blue">${esc(fp.airline)}</span>` : ''}${fp.duration_text ? `<span class="tag num">${esc(fp.duration_text)}</span>` : ''}</div>
+            <div class="card-foot"><div class="hint">${fmtTime(fp.created_at || fp.checked_at || fp.captured_at)}</div>${href ? `<a class="link-pill" href="${esc(href)}" target="_blank" rel="noopener">查票 ${ICONS.ext}</a>` : ''}</div>
+          </div>`;
         }).join('')}</div>`;
       } else if (state.dealSub === 'products') {
-        let rows = state.productPrices.filter(pp => {
-          if (!q) return true;
-          return `${pp.title || pp.item_title || pp.name || ''} ${pp.merchant || pp.store || ''}`.toLowerCase().includes(q);
-        });
+        let rows = state.productPrices.filter(pp => !q || `${pp.title || pp.item_title || pp.name || ''} ${pp.merchant || pp.store || ''}`.toLowerCase().includes(q));
         if (state.dealSort === 'price') rows.sort((a, b) => Number(a.price ?? a.current_price ?? 999999) - Number(b.price ?? b.current_price ?? 999999));
-        if (!rows.length) { box.innerHTML = `<div class="empty">暂无商品行情快照（有匹配商品入库后会自动展示）</div>`; return; }
+        if (!rows.length) { box.innerHTML = `<div class="empty">暂无商品社区行情快照（Chollometro 有匹配入库后会自动展示）</div>`; return; }
         box.innerHTML = `<div class="grid grid-2">${rows.map(pp => {
           const title = pp.title || pp.item_title || pp.name || '商品记录';
           const price = pp.price ?? pp.current_price ?? 0;
           const shop = pp.merchant || pp.store || pp.source || '';
           const href = safeUrl(pp.url || pp.link || pp.deal_url || pp.product_url);
-          return `
-            <div class="card">
-              <div class="card-top">
-                <div class="card-title" style="flex:1;">${esc(title)}</div>
-                <div class="price-big num">€${fmtPrice(price)}</div>
-              </div>
-              <div class="card-foot">
-                <div class="hint">${shop ? esc(shop) + ' · ' : ''}${fmtTime(pp.created_at || pp.captured_at || pp.checked_at || pp.seen_at)}</div>
-                ${href ? `<a class="link-pill" href="${esc(href)}" target="_blank" rel="noopener">查看 ${ICONS.ext}</a>` : ''}
-              </div>
-            </div>`;
+          return `<div class="card">
+            <div class="card-top"><div class="card-title" style="flex:1;">${esc(title)}</div><div class="price-big num">€${fmtPrice(price)}</div></div>
+            <div class="card-foot"><div class="hint">${shop ? esc(shop) + ' · ' : ''}${fmtTime(pp.created_at || pp.captured_at || pp.checked_at || pp.seen_at)}</div>${href ? `<a class="link-pill" href="${esc(href)}" target="_blank" rel="noopener">查看 ${ICONS.ext}</a>` : ''}</div>
+          </div>`;
         }).join('')}</div>`;
       } else {
         if (!state.decisions.length) { box.innerHTML = `<div class="empty">暂无 AI 判定记录</div>`; return; }
@@ -1301,26 +1125,14 @@
           const score = Math.max(0, Math.min(100, Number(d.score) || 0));
           const isBuy = d.verdict === 'BUY_NOW';
           const ringColor = isBuy || score >= 80 ? 'var(--green)' : score >= 55 ? 'var(--amber)' : 'var(--muted)';
-          return `
-            <div class="card">
-              <div class="card-top" style="align-items:center;">
-                <div style="flex:1;min-width:0;">
-                  <div class="card-title">${esc(d.item_title)}</div>
-                  <div class="meta"><b class="num" style="color:var(--text)">€${fmtPrice(d.current_price)}</b> · ${esc(d.summary || d.verdict)}</div>
-                </div>
-                <div class="score-ring" style="--deg:${score * 3.6}deg;--ring-c:${ringColor}">
-                  <span class="num">${score}</span>
-                </div>
-              </div>
-              ${d.reasoning ? `<div class="ai-reason">${esc(d.reasoning)}</div>` : ''}
-              <div class="tags" style="margin-top:10px;">
-                <span class="tag ${isBuy ? 'green' : ''}">${esc(d.verdict)}</span>
-                <span class="tag">${esc(d.item_type)}</span>
-                ${d.model_used ? `<span class="tag blue">${esc(d.model_used)}</span>` : ''}
-                ${d.notified ? `<span class="tag green">已推 Telegram</span>` : `<span class="tag">未推送</span>`}
-                <span class="tag num">${fmtTime(d.created_at || d.decided_at)}</span>
-              </div>
-            </div>`;
+          return `<div class="card">
+            <div class="card-top" style="align-items:center;">
+              <div style="flex:1;min-width:0;"><div class="card-title">${esc(d.item_title)}</div><div class="meta"><b class="num" style="color:var(--text)">€${fmtPrice(d.current_price)}</b> · ${esc(d.summary || d.verdict)}</div></div>
+              <div class="score-ring" style="--deg:${score * 3.6}deg;--ring-c:${ringColor}"><span class="num">${score}</span></div>
+            </div>
+            ${d.reasoning ? `<div class="ai-reason">${esc(d.reasoning)}</div>` : ''}
+            <div class="tags" style="margin-top:10px;"><span class="tag ${isBuy ? 'green' : ''}">${esc(d.verdict)}</span><span class="tag">${esc(d.item_type)}</span>${d.model_used ? `<span class="tag blue">${esc(d.model_used)}</span>` : ''}${d.notified ? `<span class="tag green">已推 Telegram</span>` : `<span class="tag">未推送</span>`}<span class="tag num">${fmtTime(d.created_at || d.decided_at)}</span></div>
+          </div>`;
         }).join('')}</div>`;
       }
     }
@@ -1330,69 +1142,42 @@
       const okCnt = state.runs.filter(r => r.status === 'ok').length;
       const rate = total ? Math.round(okCnt / total * 100) + '%' : '—';
       const alerts = state.runs.reduce((s, r) => s + Number(r.alerts_sent || 0), 0);
-
-      let html = `
-        <div class="sec-head">
-          <div><h2>自动巡检日志</h2><div class="hint">展示最近 ${total} 次定时与手动任务记录</div></div>
-        </div>
+      let html = `<div class="sec-head"><div><h2>自动巡检日志</h2><div class="hint">展示最近 ${total} 次定时与手动任务记录</div></div></div>
         <div class="stats-3">
           <div class="kpi"><div class="kpi-label">最近巡检</div><div class="kpi-val num">${total}</div></div>
           <div class="kpi"><div class="kpi-label">成功率</div><div class="kpi-val num" style="color:var(--green)">${rate}</div></div>
           <div class="kpi"><div class="kpi-label">累计推送</div><div class="kpi-val num" style="color:var(--primary)">${alerts}</div></div>
         </div>`;
-
-      if (!total) {
-        html += `<div class="empty">暂无运行记录</div>`;
-      } else {
-        html += `<div class="grid">`;
-        state.runs.forEach(r => {
+      if (!total) { html += `<div class="empty">暂无运行记录</div>`; }
+      else {
+        html += `<div class="grid">` + state.runs.map(r => {
           const isFlight = r.job_type === 'flight';
           const st = String(r.status || '').toLowerCase();
           const stCls = st === 'ok' ? 'green' : st.includes('partial') ? 'amber' : 'red';
-          html += `
-            <div class="run-row">
-              <div class="run-ico ${isFlight ? '' : 'prod'}">${isFlight ? ICONS.plane : ICONS.bag}</div>
-              <div class="run-body">
-                <div class="card-top" style="align-items:center;">
-                  <div class="card-title">${isFlight ? '机票巡检' : '商品巡检'} · <span class="num" style="font-weight:500;color:var(--muted)">${fmtTime(r.started_at || r.created_at)}</span></div>
-                  <span class="tag ${stCls}">${esc(r.status)}</span>
-                </div>
-                <div class="run-metrics num">
-                  <span>入库 <b>${esc(r.prices_saved)}</b></span>
-                  <span>AI 判定 <b>${esc(r.ai_calls)}</b></span>
-                  <span>推送 <b>${esc(r.alerts_sent)}</b></span>
-                </div>
-                ${r.note ? `<div class="run-note">${esc(r.note)}</div>` : ''}
-              </div>
-            </div>`;
-        });
-        html += `</div>`;
+          return `<div class="run-row">
+            <div class="run-ico ${isFlight ? '' : 'prod'}">${isFlight ? ICONS.plane : ICONS.bag}</div>
+            <div class="run-body">
+              <div class="card-top" style="align-items:center;"><div class="card-title">${isFlight ? '机票巡检' : '商品巡检'} · <span class="num" style="font-weight:500;color:var(--muted)">${fmtTime(r.started_at || r.created_at)}</span></div><span class="tag ${stCls}">${esc(r.status)}</span></div>
+              <div class="run-metrics num"><span>入库 <b>${esc(r.prices_saved)}</b></span><span>AI 判定 <b>${esc(r.ai_calls)}</b></span><span>推送 <b>${esc(r.alerts_sent)}</b></span></div>
+              ${r.note ? `<div class="run-note">${esc(r.note)}</div>` : ''}
+            </div>
+          </div>`;
+        }).join('') + `</div>`;
       }
       document.getElementById('tab-runs').innerHTML = html;
     }
 
-    // 机票表单逻辑
+    // 机票表单
     function onDestTypeChange() {
       const t = document.getElementById('f_dest_type').value;
       const wrap = document.getElementById('f_dest_wrap');
       const label = document.getElementById('f_dest_label');
       const input = document.getElementById('f_dest');
       const hint = document.getElementById('f_dest_hint');
-      if (t === 'europe' || t === 'world') {
-        wrap.style.display = 'none';
-      } else if (t === 'area') {
-        wrap.style.display = 'block';
-        label.textContent = 'Google Explore 区域 ID';
-        input.placeholder = '例如：/m/02j9z';
-        hint.textContent = '常用：/m/02j9z (欧洲)、/m/0852h (西欧)、/m/0f8l9c (法国)。';
-      } else {
-        wrap.style.display = 'block';
-        label.textContent = '目的地机场码';
-        input.placeholder = 'CAN,SZX';
-        hint.textContent = '例：填 CAN,SZX 或 CAN,SZX,HKG 会合并为 1 次查询，最省 SerpApi 额度。';
-      }
+      if (t === 'europe' || t === 'world') wrap.style.display = 'none';
+      else if (t === 'area') { wrap.style.display = 'block'; label.textContent = 'Google Explore 区域 ID'; input.placeholder = '例如：/m/02j9z'; hint.textContent = '常用：/m/02j9z (欧洲)、/m/0852h (西欧)、/m/0f8l9c (法国)。'; }
+      else { wrap.style.display = 'block'; label.textContent = '目的地机场码'; input.placeholder = 'CAN,SZX'; hint.textContent = '例：填 CAN,SZX 或 CAN,SZX,HKG 会合并为 1 次查询，最省 SerpApi 额度。'; }
     }
-
     function openFlightModal(idx, isClone = false) {
       const f = idx >= 0 ? state.flights[idx] : null;
       document.getElementById('flightModalTitle').textContent = isClone ? '复制机票任务' : f ? '修改机票任务' : '新增机票任务';
@@ -1402,26 +1187,13 @@
       const baseTitle = rawLabel.replace(/\[早间\]\s*/g, '').trim();
       document.getElementById('f_label').value = isClone ? baseTitle + ' (副本)' : baseTitle;
       document.getElementById('f_origin').value = f ? f.origin : 'MAD';
-
       const dests = f && Array.isArray(f.destinations) ? f.destinations : null;
-      if (!f) {
-        document.getElementById('f_dest_type').value = 'exact';
-        document.getElementById('f_dest').value = 'CAN,SZX';
-      } else if (!dests || dests.length === 0) {
-        document.getElementById('f_dest_type').value = 'world';
-        document.getElementById('f_dest').value = '';
-      } else if (dests.length === 1 && dests[0].toUpperCase() === 'AREA:/M/02J9Z') {
-        document.getElementById('f_dest_type').value = 'europe';
-        document.getElementById('f_dest').value = '';
-      } else if (dests.length === 1 && dests[0].toUpperCase().startsWith('AREA:')) {
-        document.getElementById('f_dest_type').value = 'area';
-        document.getElementById('f_dest').value = dests[0].slice(5);
-      } else {
-        document.getElementById('f_dest_type').value = 'exact';
-        document.getElementById('f_dest').value = dests.join('; ');
-      }
+      if (!f) { document.getElementById('f_dest_type').value = 'exact'; document.getElementById('f_dest').value = 'CAN,SZX'; }
+      else if (!dests || dests.length === 0) { document.getElementById('f_dest_type').value = 'world'; document.getElementById('f_dest').value = ''; }
+      else if (dests.length === 1 && dests[0].toUpperCase() === 'AREA:/M/02J9Z') { document.getElementById('f_dest_type').value = 'europe'; document.getElementById('f_dest').value = ''; }
+      else if (dests.length === 1 && dests[0].toUpperCase().startsWith('AREA:')) { document.getElementById('f_dest_type').value = 'area'; document.getElementById('f_dest').value = dests[0].slice(5); }
+      else { document.getElementById('f_dest_type').value = 'exact'; document.getElementById('f_dest').value = dests.join('; '); }
       onDestTypeChange();
-
       document.getElementById('f_start').value = f ? f.window_start : '2027-02-20';
       document.getElementById('f_end').value = f ? f.window_end : '2027-05-31';
       document.getElementById('f_mode').value = f ? f.trip_mode : 'custom';
@@ -1442,58 +1214,36 @@
       const destType = document.getElementById('f_dest_type').value;
       let destinations = [];
       if (destType === 'europe') destinations = ['AREA:/m/02j9z'];
-      else if (destType === 'area') {
-        const area = document.getElementById('f_dest').value.trim();
-        if (!area) return toast('请填写区域 ID');
-        destinations = ['AREA:' + area];
-      } else if (destType === 'exact') {
-        destinations = document.getElementById('f_dest').value.split(/[;；]/).map(s => s.trim().toUpperCase()).filter(Boolean);
-        if (!destinations.length) return toast('请填写目的地机场码');
-      }
+      else if (destType === 'area') { const area = document.getElementById('f_dest').value.trim(); if (!area) return toast('请填写区域 ID'); destinations = ['AREA:' + area]; }
+      else if (destType === 'exact') { destinations = document.getElementById('f_dest').value.split(/[;；]/).map(s => s.trim().toUpperCase()).filter(Boolean); if (!destinations.length) return toast('请填写目的地机场码'); }
       const payload = {
-        label,
-        origin: document.getElementById('f_origin').value.trim().toUpperCase(),
-        destinations,
-        window_start: document.getElementById('f_start').value,
-        window_end: document.getElementById('f_end').value,
-        trip_mode: document.getElementById('f_mode').value,
-        min_nights: Number(document.getElementById('f_min_n').value),
-        max_nights: Number(document.getElementById('f_max_n').value),
-        max_stops: Number(document.getElementById('f_stops').value),
-        passengers: Number(document.getElementById('f_pax').value),
-        budget_max: Number(document.getElementById('f_budget').value),
+        label, origin: document.getElementById('f_origin').value.trim().toUpperCase(), destinations,
+        window_start: document.getElementById('f_start').value, window_end: document.getElementById('f_end').value,
+        trip_mode: document.getElementById('f_mode').value, min_nights: Number(document.getElementById('f_min_n').value),
+        max_nights: Number(document.getElementById('f_max_n').value), max_stops: Number(document.getElementById('f_stops').value),
+        passengers: Number(document.getElementById('f_pax').value), budget_max: Number(document.getElementById('f_budget').value),
       };
       const res = id
         ? await sb.from('watch_flights').update(payload).eq('id', id)
-        : await sb.from('watch_flights').insert({
-            ...payload, dep_earliest: '00:00', dep_latest: '23:59',
-            ret_earliest: '00:00', ret_latest: '23:59', max_windows_per_run: 1, active: true,
-          });
+        : await sb.from('watch_flights').insert({ ...payload, dep_earliest: '00:00', dep_latest: '23:59', ret_earliest: '00:00', ret_latest: '23:59', max_windows_per_run: 1, active: true });
       if (res.error) return toast('保存失败：' + res.error.message);
-      closeModal('flightModal');
-      toast(id ? '机票任务已更新' : '已新增机票任务');
-      await refreshAll(false);
+      closeModal('flightModal'); toast(id ? '机票任务已更新' : '已新增机票任务'); await refreshAll(false);
     });
-
     async function toggleFlight(idx, active) {
       const { error } = await sb.from('watch_flights').update({ active }).eq('id', state.flights[idx].id);
       if (error) return toast('更新失败：' + error.message);
-      state.flights[idx].active = active;
-      renderFlights();
-      toast(active ? '已启用该航线' : '已暂停该航线');
+      state.flights[idx].active = active; renderFlights(); toast(active ? '已启用该航线' : '已暂停该航线');
     }
-
     function askDeleteFlight(idx) {
       const f = state.flights[idx];
       openConfirm('删除机票任务', `确定要删除「${f.label}」吗？删除后不会再自动巡检这条航线。`, async () => {
         const { error } = await sb.from('watch_flights').delete().eq('id', f.id);
         if (error) return toast('删除失败：' + error.message);
-        toast('已删除航线');
-        await refreshAll(false);
+        toast('已删除航线'); await refreshAll(false);
       });
     }
 
-    // 商品表单逻辑
+    // 商品表单
     function openProductModal(idx) {
       const p = idx >= 0 ? state.products[idx] : null;
       document.getElementById('productModalTitle').textContent = p ? '修改商品任务' : '新增商品任务';
@@ -1503,6 +1253,8 @@
       document.getElementById('p_ex').value = p && Array.isArray(p.exclude_keywords) ? p.exclude_keywords.join(', ') : '';
       document.getElementById('p_target').value = p ? p.target_price : '';
       document.getElementById('p_max').value = p && p.max_price ? p.max_price : '';
+      // 新增商品默认立刻查全网最低价，修改旧商品默认不查以节省额度
+      document.getElementById('p_check_now').checked = !p;
       document.getElementById('productModal').classList.add('open');
     }
 
@@ -1514,48 +1266,49 @@
       if (!keywords.length) return toast('至少填一个关键词');
       const target = Number(document.getElementById('p_target').value);
       const maxVal = document.getElementById('p_max').value.trim();
+      const checkNow = document.getElementById('p_check_now').checked;
       const payload = {
         name: document.getElementById('p_name').value.trim(),
         keywords, exclude_keywords, target_price: target,
         max_price: maxVal ? Number(maxVal) : Math.max(9999, Math.round(target * 2)),
       };
+      const btn = document.getElementById('p_submit_btn');
+      btn.disabled = true; btn.textContent = '保存中…';
       const res = id
-        ? await sb.from('watch_products').update(payload).eq('id', id)
-        : await sb.from('watch_products').insert({ ...payload, active: true });
+        ? await sb.from('watch_products').update(payload).eq('id', id).select().single()
+        : await sb.from('watch_products').insert({ ...payload, active: true }).select().single();
+      btn.disabled = false; btn.textContent = '保存商品任务';
       if (res.error) return toast('保存失败：' + res.error.message);
-      closeModal('productModal');
-      toast(id ? '商品任务已更新' : '已新增商品任务');
-      await refreshAll(false);
-    });
 
+      const savedRow = res.data;
+      closeModal('productModal');
+      toast(id ? '商品任务已更新' : (checkNow ? '已保存，正在查全网最低价…' : '已新增商品任务'));
+      await refreshAll(false);
+      if (checkNow && savedRow) {
+        await fetchLiveLowestPrice(savedRow);
+      }
+    });
     async function toggleProduct(idx, active) {
       const { error } = await sb.from('watch_products').update({ active }).eq('id', state.products[idx].id);
       if (error) return toast('更新失败：' + error.message);
-      state.products[idx].active = active;
-      renderProducts();
-      toast(active ? '已启用该商品' : '已暂停该商品');
+      state.products[idx].active = active; renderProducts(); toast(active ? '已启用该商品' : '已暂停该商品');
     }
-
     function askDeleteProduct(idx) {
       const p = state.products[idx];
       openConfirm('删除商品任务', `确定要删除「${p.name}」吗？`, async () => {
         const { error } = await sb.from('watch_products').delete().eq('id', p.id);
         if (error) return toast('删除失败：' + error.message);
-        toast('已删除商品');
-        await refreshAll(false);
+        toast('已删除商品'); await refreshAll(false);
       });
     }
 
-    // 确认弹窗
     function openConfirm(title, desc, fn) {
       document.getElementById('confirmTitle').textContent = title;
       document.getElementById('confirmDesc').textContent = desc;
-      pendingConfirm = fn;
-      document.getElementById('confirmModal').classList.add('open');
+      pendingConfirm = fn; document.getElementById('confirmModal').classList.add('open');
     }
     document.getElementById('confirmOkBtn').addEventListener('click', async () => {
-      const fn = pendingConfirm; pendingConfirm = null;
-      closeModal('confirmModal');
+      const fn = pendingConfirm; pendingConfirm = null; closeModal('confirmModal');
       if (fn) await fn();
     });
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
