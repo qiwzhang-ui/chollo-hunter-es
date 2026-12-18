@@ -1,0 +1,43 @@
+name: Monitor Flexible Flights (08:00 & 20:00 Europe/Madrid)
+
+on:
+  schedule:
+    - cron: '7 6,7,18,19 * * *'
+  workflow_dispatch:
+    inputs:
+      force_run:
+        description: '忽略08:00/20:00限制立刻执行 (0/1)'
+        required: false
+        default: '1'
+  repository_dispatch:
+    types: [check-flights]
+
+concurrency:
+  group: chollo-flights
+  cancel-in-progress: false
+
+jobs:
+  check-flights:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run flexible flight checker
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FORCE_RUN: ${{ github.event.inputs.force_run || '0' }}
+        run: python -m src.flight_checker
