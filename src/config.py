@@ -19,6 +19,12 @@ EXPLORE_DESTINATIONS_DEFAULT = [
 def get_supabase() -> Client:
     url = os.environ["SUPABASE_URL"].strip()
     key = os.environ["SUPABASE_SERVICE_ROLE_KEY"].strip()
+    bad_chars = ('"' in url) or ("'" in url) or ("=" in url) or any(c.isspace() for c in url)
+    print(
+        f"[CHECK] url_len={len(url)} https={url.startswith('https://')} "
+        f"supabase_co={url.endswith('.supabase.co')} bad_chars={bad_chars} "
+        f"key_len={len(key)}"
+    )
     return create_client(url, key)
 
 
