@@ -79,6 +79,104 @@ def generate_date_windows(
     return windows
 
 
+def _run_flight_probe() -> bool:
+    import fast_flights.fetcher as ff_fetcher
+    import fast_flights.parser as ff_parser
+    import httpx
+
+    dep_d = (now_madrid().date() + timedelta(days=28)).isoformat()
+    ret_d = (now_madrid().date() + timedelta(days=30)).isoformat()
+
+    print("=== [1] 先尝试 language='en-US' 是否直接修复 ===")
+    q = create_query(
+        flights=[
+            FlightQuery(date=dep_d, from_airport="MAD", to_airport="PMI", max_stops=1),
+            FlightQuery(date=ret_d, from_airport="PMI", to_airport="MAD", max_stops=1),
+        ],
+        trip="round-trip",
+        seat="economy",
+        passengers=Passengers(adults=1),
+        language="en-US",
+        currency="EUR",
+    )
+    try:
+        r = get_flights(q)
+        fl = getattr(r, "flights", []) or []
+        print(f"[Probe] language='en-US' round-trip 返回 {len(fl)} 条")
+        if fl:
+            print("[Probe] 首条样例:", getattr(fl[0], "name", ""), getattr(fl[0], "price", ""))
+            return True
+    except Exception as exc:
+        print(f"[Probe] language='en-US' 仍失败: {type(exc).__name__}: {exc}")
+
+    print("=== [2] fast_flights.fetcher 源码 ===")
+    try:
+        for i, line in enumerate(inspect.getsource(ff_fetcher).splitlines(), 1):
+            print(f"F{i:02d}: {line}")
+    except Exception as exc:
+        print(f"fetcher 源码读取失败: {exc}")
+
+    print("=== [3] fast_flights.parser 核心行 ===")
+    try:
+        print(inspect.getsource(ff_parser.parse))
+        for i, line in enumerate(inspect.getsource(ff_parser.parse_js).splitlines()[:30], 1):
+            print(f"P{i:02d}: {line}")
+    except Exception as exc:
+        print(f"parser 源码读取失败: {exc}")
+
+    print("=== [4] 探测 Google Flights 实际返回页 ===")
+    q_url = None
+    for attr in ("url", "to_url", "as_url", "href"):
+        val = getattr(q, attr, None)
+        if callable(val):
+            try:
+                val = val()
+            except Exception:
+                val = None
+        if isinstance(val, str) and val.startswith("http"):
+            q_url = val
+            break
+    if not q_url and str(q).startswith("http"):
+        q_url = str(q)
+
+    print("Query 类型:", type(q).__name__, "方法/属性:", [a for a in dir(q) if not a.startswith("_")][:20])
+    if not q_url:
+        print("未提取到 URL，str(q)[:120]:", str(q)[:120])
+        return False
+
+    print("Probe URL:", q_url[:140])
+    base_headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        "Accept-Language": "en-US,en;q=0.9",
+    }
+    cookie_tests = [
+        ("无Cookie", {}),
+        (
+            "带CONSENT",
+            {
+                "Cookie": "CONSENT=YES+cb.20231219-07-p0.en+FX+999; SOCS=CAISHAgBEhJnd3NfMjAyMzEyMTktMF9SQzIaAmVuIAEaBgiA_LyaBg"
+            },
+        ),
+    ]
+    for tag, extra in cookie_tests:
+        try:
+            with httpx.Client(follow_redirects=True, timeout=15, headers={**base_headers, **extra}) as client:
+                resp = client.get(q_url)
+            body = resp.text
+            title_m = re.search(r"<title[^>]*>(.*?)</title>", body, re.S | re.I)
+            title = title_m.group(1).strip()[:80] if title_m else "NO_TITLE"
+            ds_keys = sorted(set(re.findall(r"key:\s*'ds:(\d+)'", body)))
+            print(
+                f"[HTTP {tag}] status={resp.status_code} final={str(resp.url)[:85]} "
+                f"len={len(body)} title={title!r} consent={'consent.google' in str(resp.url)} "
+                f"sorry={'/sorry' in str(resp.url)} ds={ds_keys[:10]} "
+                f"has_eur={'EUR' in body or '€' in body} has_iberia={'Iberia' in body} has_ryanair={'Ryanair' in body}"
+            )
+        except Exception as exc:
+            print(f"[HTTP {tag}] 异常: {exc}")
+    return False
+
+
 def search_round_trip(
     origin: str,
     dest: str,
@@ -95,7 +193,6 @@ def search_round_trip(
     dep_lo = parse_hhmm(dep_min_str) or 0
     dep_hi = parse_hhmm(dep_max_str) or 1439
 
-    # 移除传给 Google Flights 的时刻窗和最高价限制，改在下方 Python 本地筛选，避免空结果页触发解析崩溃
     outbound = FlightQuery(
         date=dep_date.isoformat(),
         from_airport=origin,
@@ -113,6 +210,7 @@ def search_round_trip(
         trip="round-trip",
         seat="economy",
         passengers=Passengers(adults=passengers),
+        language="en-US",
         currency="EUR",
     )
     res = get_flights(query)
@@ -158,13 +256,11 @@ def run_flight_monitor() -> None:
         ff_ver = importlib.metadata.version("fast-flights")
     except Exception:
         ff_ver = "unknown"
-    try:
-        print(
-            f"[FlightEnv] fast-flights={ff_ver} | FlightQuery={inspect.signature(FlightQuery)} "
-            f"| create_query={inspect.signature(create_query)} | get_flights={inspect.signature(get_flights)}"
-        )
-    except Exception as exc:
-        print(f"[FlightEnv] fast-flights={ff_ver} (签名读取失败: {exc})")
+    print(f"[FlightEnv] fast-flights={ff_ver}")
+
+    if not _run_flight_probe():
+        print("[Probe] 诊断完毕（未写入 Supabase），请把上方 [1]-[4] 输出发给助手定位修复方案。")
+        return
 
     sb = get_supabase()
     started_at = datetime.now(timezone.utc).isoformat()
@@ -252,7 +348,7 @@ def run_flight_monitor() -> None:
                         print(f"[FlightError] {err_msg}")
                         traceback.print_exc()
                     if len(errors) >= 5 and prices_saved == 0:
-                        print("[FlightMonitor] 连续 5 次失败且无有效数据，提前终止本轮避免触发更多限流")
+                        print("[FlightMonitor] 连续 5 次失败且无有效数据，提前终止本轮")
                         abort_task = True
                         break
                 time.sleep(random.uniform(2.5, 4.5))
@@ -319,32 +415,4 @@ def run_flight_monitor() -> None:
                         "summary": verdict.summary,
                         "reasoning": verdict.reasoning,
                         "risk_flags": verdict.risk_flags,
-                        "model_used": model_used,
-                        "raw_json": {"verdict": verdict.model_dump(), "top3": top3},
-                        "notified": notified,
-                    }
-                ).execute()
-            except Exception as exc:
-                errors.append(f"AI flight judge: {exc}")
-
-    sb.table("app_settings").update(
-        {"last_flight_check_at": datetime.now(timezone.utc).isoformat()}
-    ).eq("id", 1).execute()
-    sb.table("check_runs").insert(
-        {
-            "job_type": "flight",
-            "promo_mode": False,
-            "status": "partial_error" if errors else "ok",
-            "items_checked": len(flights),
-            "prices_saved": prices_saved,
-            "ai_calls": ai_calls,
-            "alerts_sent": alerts_sent,
-            "note": "; ".join(errors)[:500] if errors else f"madrid_hour={now_es.hour}",
-            "started_at": started_at,
-            "finished_at": datetime.now(timezone.utc).isoformat(),
-        }
-    ).execute()
-
-
-if __name__ == "__main__":
-    run_flight_monitor()
+                        "model_used": model
