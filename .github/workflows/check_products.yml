@@ -1,0 +1,44 @@
+name: Monitor Products (30m normal / 10m promo)
+
+on:
+  schedule:
+    - cron: '3-59/10 * * * *'
+  workflow_dispatch:
+    inputs:
+      force_run:
+        description: '忽略冷却时间立刻执行一次 (0/1)'
+        required: false
+        default: '1'
+  repository_dispatch:
+    types: [check-products]
+
+concurrency:
+  group: chollo-products
+  cancel-in-progress: false
+
+jobs:
+  check-products:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run product price checker
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CHOLLOMETRO_RSS_URLS: ${{ secrets.CHOLLOMETRO_RSS_URLS || 'https://www.chollometro.com/rss/todas' }}
+          FORCE_RUN: ${{ github.event.inputs.force_run || '0' }}
+        run: python -m src.product_checker
