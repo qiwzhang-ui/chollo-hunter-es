@@ -1,8 +1,11 @@
 import html
+import importlib.metadata
+import inspect
 import os
 import random
 import re
 import time
+import traceback
 from datetime import date, datetime, timedelta, timezone
 from fast_flights import FlightQuery, Passengers, create_query, get_flights
 from src.config import EXPLORE_DESTINATIONS_DEFAULT, get_supabase, now_madrid
@@ -91,24 +94,19 @@ def search_round_trip(
 ) -> list[dict]:
     dep_lo = parse_hhmm(dep_min_str) or 0
     dep_hi = parse_hhmm(dep_max_str) or 1439
-    ret_lo = parse_hhmm(ret_min_str) or 0
-    ret_hi = parse_hhmm(ret_max_str) or 1439
 
+    # 移除传给 Google Flights 的时刻窗和最高价限制，改在下方 Python 本地筛选，避免空结果页触发解析崩溃
     outbound = FlightQuery(
         date=dep_date.isoformat(),
         from_airport=origin,
         to_airport=dest,
         max_stops=max_stops,
-        earliest_departure_hour=dep_lo // 60,
-        latest_departure_hour=dep_hi // 60,
     )
     inbound = FlightQuery(
         date=ret_date.isoformat(),
         from_airport=dest,
         to_airport=origin,
         max_stops=max_stops,
-        earliest_departure_hour=ret_lo // 60,
-        latest_departure_hour=ret_hi // 60,
     )
     query = create_query(
         flights=[outbound, inbound],
@@ -116,12 +114,12 @@ def search_round_trip(
         seat="economy",
         passengers=Passengers(adults=passengers),
         currency="EUR",
-        max_price=int(budget_max * 1.4),
     )
     res = get_flights(query)
+    raw_flights = getattr(res, "flights", []) or []
     items: list[dict] = []
 
-    for f in getattr(res, "flights", []) or []:
+    for f in raw_flights:
         price = parse_price_value(getattr(f, "price", None))
         if price is None or price <= 0:
             continue
@@ -144,6 +142,7 @@ def search_round_trip(
                 "booking_url": f"https://www.google.com/travel/flights?q=Flights+from+{origin}+to+{dest}+on+{dep_date}+returning+{ret_date}",
             }
         )
+    print(f"[FlightDebug] {origin}->{dest} {dep_date}~{ret_date}: 原始={len(raw_flights)} 条，时刻筛选后={len(items)} 条")
     return sorted(items, key=lambda x: x["price"])
 
 
@@ -154,6 +153,18 @@ def run_flight_monitor() -> None:
     if not force and now_es.hour not in (8, 20):
         print(f"[FlightMonitor] 当前西班牙时间 {now_es.strftime('%Y-%m-%d %H:%M %Z')}，非 08:00/20:00 巡检窗，跳过。")
         return
+
+    try:
+        ff_ver = importlib.metadata.version("fast-flights")
+    except Exception:
+        ff_ver = "unknown"
+    try:
+        print(
+            f"[FlightEnv] fast-flights={ff_ver} | FlightQuery={inspect.signature(FlightQuery)} "
+            f"| create_query={inspect.signature(create_query)} | get_flights={inspect.signature(get_flights)}"
+        )
+    except Exception as exc:
+        print(f"[FlightEnv] fast-flights={ff_ver} (签名读取失败: {exc})")
 
     sb = get_supabase()
     started_at = datetime.now(timezone.utc).isoformat()
@@ -193,8 +204,11 @@ def run_flight_monitor() -> None:
 
         per_dest_windows = chosen_windows[:2] if is_explore else chosen_windows
         task_candidates: list[dict] = []
+        abort_task = False
 
         for dest in active_dests:
+            if abort_task:
+                break
             for dep_d, ret_d in per_dest_windows:
                 try:
                     found = search_round_trip(
@@ -232,7 +246,15 @@ def run_flight_monitor() -> None:
                         prices_saved += 1
                         task_candidates.append(best_leg)
                 except Exception as exc:
-                    errors.append(f"{origin}->{dest} {dep_d}: {exc}")
+                    err_msg = f"{origin}->{dest} {dep_d}: {exc}"
+                    errors.append(err_msg)
+                    if len(errors) <= 2:
+                        print(f"[FlightError] {err_msg}")
+                        traceback.print_exc()
+                    if len(errors) >= 5 and prices_saved == 0:
+                        print("[FlightMonitor] 连续 5 次失败且无有效数据，提前终止本轮避免触发更多限流")
+                        abort_task = True
+                        break
                 time.sleep(random.uniform(2.5, 4.5))
 
         sb.table("watch_flights").update(
